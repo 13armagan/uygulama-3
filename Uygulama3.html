@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>'a' Harfi İçeren Markaları Listele</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        ul { list-style-type: square; padding-left: 25px; }
+    </style>
+</head>
+<body>
+
+    <h1>Araba Markası Analizi</h1>
+    <p>Butona tıkladığınızda sizden art arda **10 araba markası** girmeniz istenecektir.</p>
+
+    <button onclick="filtreleVeGoster()">Başlat ve Markaları Gir</button>
+
+    <hr>
+
+    <h3>Filtrelenmiş Sonuçlar: ('a' İçerenler)</h3>
+    <ul id="sonucListesi"></ul>
+
+    <script>
+        function filtreleVeGoster() {
+            const toplamSayi = 10;
+            const markalar = [];
+
+            // 1. Markaları Al
+            for (let i = 0; i < toplamSayi; i++) {
+                let marka = prompt(`${i + 1}. Markayı Giriniz (Toplam ${toplamSayi}):`);
+                
+                // İptal (Cancel) kontrolü
+                if (marka === null) {
+                    document.getElementById('sonucListesi').innerHTML = '<li>İşlem İptal Edildi.</li>';
+                    return;
+                }
+                
+                // Boşlukları temizleyerek diziye ekle
+                markalar.push(marka.trim());
+            }
+
+            // 2. 'a' Harfi İçerenleri Filtrele
+            // toLowerCase() büyük/küçük harf duyarlılığını kaldırır.
+            const aIcerenler = markalar.filter(m => m.toLowerCase().includes('a'));
+
+            // 3. Sonuçları HTML'e Yazdır
+            const liste = document.getElementById('sonucListesi');
+            liste.innerHTML = ''; // Listeyi temizle
+
+            if (aIcerenler.length > 0) {
+                liste.innerHTML = aIcerenler
+                    // Her markayı <li> etiketine dönüştür
+                    .map(m => `<li>${m}</li>`)
+                    // Tüm <li> etiketlerini birleştirerek tek bir string oluştur
+                    .join(''); 
+            } else {
+                liste.innerHTML = '<li>Girilen markaların hiçbirinde "a" harfi bulunmamaktadır.</li>';
+            }
+            
+            alert(`İşlem tamamlandı! ${aIcerenler.length} marka listelendi.`);
+        }
+    </script>
+
+</body>
+</html>
